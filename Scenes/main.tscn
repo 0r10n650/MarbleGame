@@ -20,6 +20,15 @@ metallic = 0.5
 
 [sub_resource type="SphereMesh" id="SphereMesh_8gbba"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bo1nx"]
+bounce = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kry3j"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="PrismMesh" id="PrismMesh_8gbba"]
+size = Vector3(3, 1, 2)
+
 [node name="Main" type="Node3D" unique_id=1893980472]
 
 [node name="Playing Surface" type="StaticBody3D" parent="." unique_id=1262903335]
@@ -54,3 +63,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2468452, 10.760538, 3.51818
 shadow_enabled = true
 omni_range = 20.0
 omni_attenuation = 0.5
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1477496136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56443524, 0)
+physics_material_override = SubResource("PhysicsMaterial_bo1nx")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=165816827]
+transform = Transform3D(0.8414883, 0.5402752, 0, -0.5402752, 0.8414883, 0, 0, 0, 1, 0.04415708, 0.06877544, 0)
+shape = SubResource("BoxShape3D_kry3j")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1450697635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5217786, 0.5, 0)
+mesh = SubResource("PrismMesh_8gbba")
