@@ -1,3 +1,33 @@
 [gd_scene format=3 uid="uid://bhda4fmvkhk3n"]
 
+[ext_resource type="Script" uid="uid://dkrljncub8bdw" path="res://Scenes/playing_surface.gd" id="1_jjgbg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7u77a"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jjgbg"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bo1nx"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_8gbba"]
+
 [node name="Main" type="Node3D" unique_id=1893980472]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1262903335]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=947127544]
+shape = SubResource("BoxShape3D_7u77a")
+script = ExtResource("1_jjgbg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1496070395]
+mesh = SubResource("BoxMesh_jjgbg")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=2028895635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7090275, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=845794860]
+shape = SubResource("SphereShape3D_bo1nx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=257579257]
+mesh = SubResource("SphereMesh_8gbba")
