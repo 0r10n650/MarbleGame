@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhda4fmvkhk3n"]
 
 [ext_resource type="Script" uid="uid://dkrljncub8bdw" path="res://Scenes/playing_surface.gd" id="1_jjgbg"]
-[ext_resource type="Material" path="res://Materials/diamondPlateAluminum/diamondAluminum.tres" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://by8ndkjk65jg" path="res://StraightBlock.fbx" id="2_bo1nx"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jjgbg"]
 bounce = 0.4
@@ -9,7 +9,11 @@ bounce = 0.4
 [sub_resource type="BoxShape3D" id="BoxShape3D_7u77a"]
 size = Vector3(10, 1, 10)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gbba"]
+albedo_color = Color(0, 0.5623461, 0.7132467, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_jjgbg"]
+material = SubResource("StandardMaterial3D_8gbba")
 size = Vector3(10, 1, 10)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bo1nx"]
@@ -23,11 +27,11 @@ metallic = 0.5
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bo1nx"]
 bounce = 0.4
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_kry3j"]
-size = Vector3(2, 1, 2)
+[sub_resource type="BoxShape3D" id="BoxShape3D_cv54j"]
+size = Vector3(1.5615234, 0.8123779, 1)
 
-[sub_resource type="PrismMesh" id="PrismMesh_8gbba"]
-size = Vector3(3, 1, 2)
+[sub_resource type="PrismMesh" id="PrismMesh_oyus1"]
+size = Vector3(2, 1, 1)
 
 [node name="Main" type="Node3D" unique_id=1893980472]
 
@@ -40,19 +44,22 @@ shape = SubResource("BoxShape3D_7u77a")
 script = ExtResource("1_jjgbg")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Playing Surface" unique_id=1496070395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011915207, 0, 0.0013794899)
 mesh = SubResource("BoxMesh_jjgbg")
 surface_material_override/0 = SubResource("StandardMaterial3D_bo1nx")
 
 [node name="Ball" type="RigidBody3D" parent="." unique_id=2028895635]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.663563, 0)
+collision_layer = 3
 metadata/_edit_group_ = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ball" unique_id=845794860]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 shape = SubResource("SphereShape3D_bo1nx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ball" unique_id=257579257]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 mesh = SubResource("SphereMesh_8gbba")
-surface_material_override/0 = ExtResource("2_bo1nx")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=913655298]
 transform = Transform3D(0.5512278, 0.49965036, -0.66820455, 0, 0.80086386, 0.59884644, 0.83435476, -0.3301008, 0.44145843, -7.1086025, 6.4907074, 5.9170847)
@@ -64,15 +71,21 @@ shadow_enabled = true
 omni_range = 20.0
 omni_attenuation = 0.5
 
-[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1477496136]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56443524, 0)
+[node name="Ramp" type="RigidBody3D" parent="." unique_id=348277699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.60041475, 1.2145756, 0)
+collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_bo1nx")
+gravity_scale = 0.0
+linear_velocity = Vector3(1, 0, 0)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=165816827]
-transform = Transform3D(0.8414883, 0.5402752, 0, -0.5402752, 0.8414883, 0, 0, 0, 1, 0.04415708, 0.06877544, 0)
-shape = SubResource("BoxShape3D_kry3j")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp" unique_id=1592055818]
+transform = Transform3D(0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, 0, 0, 0, 1, -0.25181937, 0.15827268, 0)
+shape = SubResource("BoxShape3D_cv54j")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1450697635]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ramp" unique_id=1423718300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5217786, 0.5, 0)
-mesh = SubResource("PrismMesh_8gbba")
+mesh = SubResource("PrismMesh_oyus1")
+
+[node name="StraightBlock" parent="." unique_id=1157530073 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(-4.371139e-08, 0, 5, 0, 1, 0, -1, 0, -2.1855695e-07, 2.252946, 0.6222882, 0)
